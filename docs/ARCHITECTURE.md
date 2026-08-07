@@ -6,9 +6,8 @@ explicitly marked "planned."
 
 ## Status: Phase 1 — Project Setup
 
-Build system is in place. A single executable target (`nimbusdb`) builds
-from `src/main.cpp`. No functional database components exist yet — those
-begin in Phase 2.
+Build system and testing framework are in place. No functional database
+components exist yet — those begin in Phase 2.
 
 ## Directory Layout
 
@@ -17,7 +16,7 @@ begin in Phase 2.
   public API. Namespaced under `nimbusdb/` to avoid header name collisions
   with other libraries.
 - `tests/` — All test source files (unit + integration), physically
-  separated from production code.
+  separated from production code. Has its own `CMakeLists.txt`.
 - `cmake/` — Reusable CMake helper scripts, pulled into the root build
   configuration.
 - `docs/` — Living documentation (this file, plus future design notes).
@@ -32,6 +31,19 @@ begin in Phase 2.
   - `nimbusdb` (executable) — built from `src/main.cpp`. Currently just a
     placeholder entry point; will evolve into the server binary in later
     phases.
+  - `nimbusdb_tests` (executable) — built from `tests/*.cpp`, links
+    `gtest_main`. Runs all unit/integration tests. Registered with CTest
+    via `gtest_discover_tests()`, so `ctest` runs everything.
+
+## Testing
+
+- Framework: GoogleTest v1.17.0, pulled via CMake's `FetchContent` (no
+  system-wide install required; reproducible across machines).
+- Test runner: CTest (CMake's bundled runner) — invoke with `ctest` from
+  the build directory.
+- Current tests: one sanity check (`SanityCheck.BasicArithmetic`) proving
+  the testing pipeline works end-to-end. Real unit tests for NimbusDB
+  logic begin in Phase 2, one test file per module under test.
 
 ## Planned Phases (high-level, from project roadmap)
 
