@@ -1,0 +1,32 @@
+# Build output (out-of-source CMake builds)
+build/
+cmake-build-*/
+
+# Compiled object files
+*.o
+*.obj
+*.a
+*.so
+*.dylib
+*.exe
+
+# CMake generated files (if ever generated in-source by accident)
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+
+# Editor/IDE files
+.vscode/
+.idea/
+*.swp
+*~
+
+# OS junk files
+.DS_Store
+
+# Test/coverage output
+Testing/
+*.gcda
+*.gcno
+*.gcov
