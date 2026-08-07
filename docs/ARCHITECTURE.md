@@ -6,8 +6,9 @@ explicitly marked "planned."
 
 ## Status: Phase 1 — Project Setup
 
-No functional components exist yet. This section will begin describing
-real modules starting in Phase 2 (in-memory key-value store).
+Build system is in place. A single executable target (`nimbusdb`) builds
+from `src/main.cpp`. No functional database components exist yet — those
+begin in Phase 2.
 
 ## Directory Layout
 
@@ -20,6 +21,17 @@ real modules starting in Phase 2 (in-memory key-value store).
 - `cmake/` — Reusable CMake helper scripts, pulled into the root build
   configuration.
 - `docs/` — Living documentation (this file, plus future design notes).
+- `build/` — Out-of-source build output. Never committed to Git; can be
+  deleted and regenerated at any time via `cmake ..`.
+
+## Build System
+
+- Configured via CMake (minimum version 3.16), root config in `CMakeLists.txt`.
+- C++ standard: C++20, strictly enforced (no compiler-specific extensions).
+- Current targets:
+  - `nimbusdb` (executable) — built from `src/main.cpp`. Currently just a
+    placeholder entry point; will evolve into the server binary in later
+    phases.
 
 ## Planned Phases (high-level, from project roadmap)
 
