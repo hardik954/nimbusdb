@@ -6,8 +6,8 @@ explicitly marked "planned."
 
 ## Status: Phase 1 — Project Setup
 
-Build system and testing framework are in place. No functional database
-components exist yet — those begin in Phase 2.
+Build system, testing framework, and logging are in place. No functional
+database components exist yet — those begin in Phase 2.
 
 ## Directory Layout
 
@@ -27,13 +27,27 @@ components exist yet — those begin in Phase 2.
 
 - Configured via CMake (minimum version 3.16), root config in `CMakeLists.txt`.
 - C++ standard: C++20, strictly enforced (no compiler-specific extensions).
+- Dependencies (via `FetchContent`, no system install required):
+  - GoogleTest v1.17.0 — testing.
+  - spdlog v1.17.0 — logging.
 - Current targets:
-  - `nimbusdb` (executable) — built from `src/main.cpp`. Currently just a
-    placeholder entry point; will evolve into the server binary in later
-    phases.
+  - `nimbusdb` (executable) — built from `src/main.cpp`, links `spdlog::spdlog`.
+    Currently just a placeholder entry point; will evolve into the server
+    binary in later phases.
   - `nimbusdb_tests` (executable) — built from `tests/*.cpp`, links
     `gtest_main`. Runs all unit/integration tests. Registered with CTest
     via `gtest_discover_tests()`, so `ctest` runs everything.
+
+## Logging
+
+- Library: spdlog v1.17.0, pulled via `FetchContent`.
+- Usage: default logger via free functions (`spdlog::info`, `spdlog::warn`,
+  etc.). Log levels used consistently: `info` for normal operational
+  events, `warn` for recoverable issues, `error`/`critical` reserved for
+  failures once real error handling exists (Phase 2+).
+- Not yet configured: log level filtering, file output, per-subsystem
+  named loggers. These will be added once there's enough real behavior
+  (Phase 2+) to warrant them.
 
 ## Testing
 
