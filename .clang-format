@@ -1,0 +1,6 @@
+# NimbusDB code style.
+# Base: Google's C++ style guide conventions (well-documented, widely used).
+# Overrides below are deliberate deviations, explained in docs/ARCHITECTURE.md.
+BasedOnStyle: Google
+IndentWidth: 4
+ColumnLimit: 100

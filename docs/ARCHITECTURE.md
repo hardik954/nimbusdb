@@ -6,8 +6,9 @@ explicitly marked "planned."
 
 ## Status: Phase 1 — Project Setup
 
-Build system, testing framework, and logging are in place. No functional
-database components exist yet — those begin in Phase 2.
+Build system, testing framework, logging, and code formatting are in
+place. No functional database components exist yet — those begin in
+Phase 2.
 
 ## Directory Layout
 
@@ -58,6 +59,18 @@ database components exist yet — those begin in Phase 2.
 - Current tests: one sanity check (`SanityCheck.BasicArithmetic`) proving
   the testing pipeline works end-to-end. Real unit tests for NimbusDB
   logic begin in Phase 2, one test file per module under test.
+
+## Code Style
+
+- Enforced via `clang-format`, config at `.clang-format` (project root).
+- Base: Google C++ style, with two deliberate overrides:
+  - `IndentWidth: 4` (vs. Google's default 2) — more common outside
+    Google, more readable for deeply nested code.
+  - `ColumnLimit: 100` (vs. Google's default 80) — modern displays and
+    long C++ declarations (templates, namespaces) benefit from the
+    extra width without hurting scannability.
+- Run manually for now via `clang-format -i <files>`; will be enforced
+  automatically in CI starting in Step 8.
 
 ## Planned Phases (high-level, from project roadmap)
 
